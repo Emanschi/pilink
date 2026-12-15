@@ -72,7 +72,7 @@ Pick one. You can also run several and keep one as a backup.
 - **Want maximum speed?** Use **Oracle Cloud**. A home server sends everything through your home *upload*, which is often only 10–50 Mbit/s.
 - **Want your home IP, or access to devices at home?** Use the **Raspberry Pi**.
 
-**No domain?** A free subdomain from [deSEC](https://desec.io) or [DuckDNS](https://www.duckdns.org) works too, so the whole setup costs nothing: [docs/free-domain.md](docs/free-domain.md).
+**No domain?** A free subdomain from [deSEC](https://desec.io) or [DuckDNS](https://www.duckdns.org) works too, so the whole setup costs nothing: [docs/free-domain.md](docs/free-domain.md). Downside: some strict company or school firewalls block dynamic-DNS domains, so an own domain camouflages better.
 
 Both guides end with the same command:
 

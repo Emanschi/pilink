@@ -10,7 +10,7 @@ at all, so your home upload speed no longer limits you.
 
 - A credit or debit card. Oracle only uses it to verify your identity.
 - A domain where you can add a DNS record, e.g. `vpn.example.org`. Any registrar works, and you **don't** have to move the domain anywhere.
-  **No domain?** Use a free subdomain from deSEC or DuckDNS: see [free-domain.md](free-domain.md). Then PiLink costs nothing at all.
+  **No domain?** Use a free subdomain from deSEC or DuckDNS: see [free-domain.md](free-domain.md). Then PiLink costs nothing at all. Downside: some strict firewalls block such dynamic-DNS domains ([details](free-domain.md#downside-less-camouflage)).
 - A Linux laptop with NetworkManager or `wg-quick`.
 
 > Oracle's console changes now and then. Button names below were correct
