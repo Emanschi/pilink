@@ -91,7 +91,7 @@ You can run several of these at once and keep one as a backup.
    curl -4 https://ifconfig.me  # should show your server's IP
    ```
 
-Phones, Windows and macOS: see [Other devices](#other-devices).
+Windows: [docs/windows.md](docs/windows.md). Phones and macOS: see [Other devices](#other-devices).
 
 ## What's in this repo
 
@@ -105,13 +105,15 @@ Phones, Windows and macOS: see [Other devices](#other-devices).
 | `server/decoy/index.html` | server | The decoy login page Caddy shows to everyone else |
 | `client/stealth-connect.sh up/down <conf>` | Linux laptop | Connects from the terminal (wg-quick) |
 | `client/nm/install-nm.sh <conf>` | Linux laptop | Adds "PiLink" to the NetworkManager network menu |
+| `client/windows/Install-PiLink.cmd` | Windows 10/11 | Double-click installer: WireGuard app, wstunnel background task, imports the tunnel ([guide](docs/windows.md)) |
 | `docs/` | – | Step-by-step guides and troubleshooting |
 | `AGENTS.md` | – | Instructions for AI coding agents that install PiLink for you |
 
 ## Other devices
 
 - **Phone (WireGuard app), Windows, macOS:** `add-client.sh` also creates `direct.conf`. That is plain WireGuard over UDP 51820, which you can scan as a QR code. It only works if the server's UDP port 51820 is reachable and the network doesn't block VPNs.
-- **Stealth mode on Windows/macOS:** start the `wstunnel client …` command from the comment at the top of `stealth.conf`, then activate the config in the WireGuard app. There are no helper scripts for this yet.
+- **Stealth mode on Windows:** double-click `client\windows\Install-PiLink.cmd` and pick your `pilink-<name>.conf`. Afterwards you connect with the WireGuard app. See [docs/windows.md](docs/windows.md).
+- **Stealth mode on macOS:** start the `wstunnel client …` command from the comment at the top of `stealth.conf`, then activate the config in the WireGuard app. There is no helper script for this yet.
 
 ## Automatic maintenance
 

@@ -16,6 +16,7 @@ cryptography, only shell scripts that set up existing tools.
 | server | `server/add-client.sh <name>` | root |
 | Linux client, terminal | `client/stealth-connect.sh up/down <conf>` | root |
 | Linux client, NetworkManager menu | `client/nm/install-nm.sh <conf>` | root |
+| Windows client | `client/windows/Install-PiLink.cmd` (wraps `install-pilink.ps1`) | Administrator (self-elevates) |
 
 ## Rules for the agent
 
@@ -83,6 +84,17 @@ ping -c3 10.77.0.1                          # server through the tunnel
 curl -4 https://ifconfig.me                 # must be the server's public IP
 curl -6 -m5 https://ifconfig.me || true     # must fail – otherwise IPv6 leaks
 ```
+
+## Windows client
+
+The human double-clicks `client\windows\Install-PiLink.cmd` and picks the config, or runs
+`powershell -ExecutionPolicy Bypass -File client\windows\install-pilink.ps1 -Config <conf>`.
+Details are in [docs/windows.md](docs/windows.md). Facts that matter when debugging:
+
+- Windows has no fwmark. The installer sets `AllowedIPs` to all of IPv4 *except* the server's IPs and the DoH server wstunnel uses (`9.9.9.9`), plus `::/1, 8000::/1`. **If the server IP changes, re-run the installer.** There is no kill switch.
+- wstunnel runs permanently as the SYSTEM scheduled task "PiLink wstunnel" (`run-wstunnel.cmd`). The UDP flow times out after 120 s, so it only talks to the server while the tunnel is up.
+- Files: `C:\Program Files\PiLink` (wstunnel, generated conf, admins only); log `C:\ProgramData\PiLink\wstunnel.log`.
+- The script needs CRLF line endings (`.gitattributes`). Keep it ASCII-only and compatible with Windows PowerShell 5.1.
 
 ## Known pitfalls
 

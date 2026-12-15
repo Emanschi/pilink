@@ -67,7 +67,7 @@ if [[ "${STEALTH:-0}" -eq 1 ]]; then
 # PiLink stealth mode – $NAME
 # Start the wstunnel client first:
 #   wstunnel client --tls-verify-certificate --dns-resolver-prefer-ipv4 --http-upgrade-path-prefix $SPATH -L 'udp://51820:127.0.0.1:$WG_PORT?timeout_sec=0' wss://$ENDPOINT:443
-# On Linux just use client/stealth-connect.sh or client/nm/install-nm.sh instead.
+# On Linux just use client/stealth-connect.sh or client/nm/install-nm.sh instead; on Windows client/windows/Install-PiLink.cmd.
 [Interface]
 PrivateKey = $PRIV
 Address = $IP/32
