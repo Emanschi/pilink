@@ -117,4 +117,4 @@ systemctl disable --now apt-daily-upgrade.timer 2>/dev/null || true
 systemctl daemon-reload
 systemctl enable --now nightly-upgrade.timer
 echo "Nightly upgrade installed. Time zone: $(timedatectl show -p Timezone --value 2>/dev/null || date +%Z)"
-systemctl list-timers nightly-upgrade.timer --no-pager | head -2
+systemctl list-timers nightly-upgrade.timer --no-pager | head -2 || true
