@@ -4,13 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
-<title>Login - Photos</title>
+<title>Login – Lumio</title>
 <link rel="icon" type="image/svg+xml" href="/logo.svg">
 <style>
   :root {
     color-scheme: dark;
     --bg: #05091a; --card: #111111; --text: #e5e7eb; --muted: #9ca3af;
-    --border: rgba(255,255,255,.10); --input: rgba(255,255,255,.07); --primary: #adcbfa; --primary-hover: #c8dcfc;
+    --border: rgba(255,255,255,.10); --input: rgba(255,255,255,.07); --primary: #8fe0d5; --primary-hover: #b4ebe3;
     --error-bg: #3b0d0d; --error-text: #fca5a5;
   }
   * { box-sizing: border-box; }
@@ -18,11 +18,9 @@
   body {
     font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
     background:
-      radial-gradient(ellipse at 72% 78%, rgba(24, 194, 73, .38) 0%, rgba(24, 194, 73, .14) 18%, transparent 42%),
-      radial-gradient(ellipse at 78% 25%, rgba(255, 180, 0, .24) 0%, rgba(255, 180, 0, .10) 16%, transparent 38%),
-      radial-gradient(ellipse at 57% 48%, rgba(30, 131, 247, .30) 0%, rgba(30, 131, 247, .12) 22%, transparent 44%),
-      radial-gradient(ellipse at 34% 24%, rgba(250, 41, 33, .18) 0%, rgba(250, 41, 33, .08) 18%, transparent 38%),
-      radial-gradient(ellipse at 42% 72%, rgba(237, 121, 181, .16) 0%, rgba(237, 121, 181, .06) 18%, transparent 36%),
+      radial-gradient(ellipse at 28% 22%, rgba(100, 112, 240, .30) 0%, rgba(100, 112, 240, .10) 22%, transparent 46%),
+      radial-gradient(ellipse at 76% 74%, rgba(31, 174, 159, .30) 0%, rgba(31, 174, 159, .10) 22%, transparent 46%),
+      radial-gradient(ellipse at 82% 18%, rgba(244, 177, 92, .12) 0%, transparent 34%),
       #05091a;
     color: var(--text);
     display: flex; align-items: center; justify-content: center; padding: 1rem;
@@ -68,8 +66,8 @@
 <body>
 <main class="card">
   <div class="brand">
-    <img src="/logo.svg" alt="" width="64" height="64">
-    <h1>Login</h1>
+    <img src="/logo.svg" alt="Lumio" width="64" height="64">
+    <h1>Sign in to Lumio</h1>
   </div>
 
   <div class="error" id="error" role="alert">Incorrect email or password</div>
