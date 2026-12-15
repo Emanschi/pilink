@@ -149,20 +149,14 @@ If the decoy page returns **403**, its file isn't readable for Caddy. Current
 versions of the script fix this. On older installs run
 `sudo chmod 644 /var/www/pilink/index.html`.
 
-## 8. Connect your laptop
+## 8. Connect your devices
 
-```bash
-sudo ./client/stealth-connect.sh up ~/pilink-laptop.conf     # once: installs wstunnel and tests
-sudo ./client/stealth-connect.sh down ~/pilink-laptop.conf
-sudo ./client/nm/install-nm.sh ~/pilink-laptop.conf          # adds "PiLink" to the network menu
-```
+The server is done. Continue with the client guide for each device:
 
-Then connect via **PiLink** in the network menu, and check:
+- **Linux:** [linux.md](linux.md)
+- **Windows:** [windows.md](windows.md)
 
-```bash
-curl -4 https://ifconfig.me    # → your server's IP
-curl -6 -m5 https://ifconfig.me || echo "no IPv6 – good, nothing leaks"
-```
+Every further device gets its own config: `sudo ./server/add-client.sh <name>`.
 
 ## Keeping it running
 

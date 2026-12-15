@@ -55,8 +55,8 @@ On your router, forward these ports to the Pi:
 Check: open `https://vpn.example.org` in a browser. You should see the decoy
 page without any certificate warning. Certificate log: `journalctl -u caddy -f`.
 
-Then fetch `~/pilink-laptop.conf` and connect as described in the
-[README quick start](../README.md#quick-start).
+Then fetch `~/pilink-laptop.conf` and continue with the client guide:
+[Linux](linux.md) or [Windows](windows.md).
 
 ---
 

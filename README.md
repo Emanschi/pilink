@@ -49,49 +49,69 @@ open-source tools with a few shell scripts:
 
 Someone watching the network sees an HTTPS connection to your domain and nothing else.
 
-## Which setup should I pick?
+## Setup: follow these guides in order
 
-| Setup | Speed (measured) | Cost | You need |
+| Step | Guide | Where you do it | Time |
 |---|---|---|---|
-| **[Cloud server (Oracle Free Tier)](docs/oracle-cloud.md)** – recommended | limited mainly by your local network | free | a domain you can add a DNS record to |
-| **[Raspberry Pi at home + port forwarding](docs/raspberry-pi.md#a-with-port-forwarding)** | limited by your home **upload** | free | router access, domain or DynDNS name |
-| **[Raspberry Pi at home + Tailscale Funnel](docs/raspberry-pi.md#b-without-port-forwarding-tailscale-funnel)** | about **3–5 Mbit/s** (Funnel is throttled) | free | a Tailscale account |
+| **1** | Set up the server: **[Oracle Cloud](docs/oracle-cloud.md)** (recommended) *or* **[Raspberry Pi](docs/raspberry-pi.md)** | browser + server | 30–60 min |
+| **2** | [Create one config per device](#step-2-create-a-config-for-each-device) | server | 1 min |
+| **3** | Install the client: **[Linux](docs/linux.md)** · **[Windows](docs/windows.md)** · [phones & macOS](#phones-and-macos) | each device | 5 min |
+| **4** | [Check that it works](#step-4-check-that-it-works) | each device | 1 min |
 
-How to choose:
+### Step 1: set up the server
 
-- **Can't forward ports at home?** This applies to Starlink, most mobile/LTE connections and many fibre connections (CGNAT). Use the **cloud server**. Funnel works too, but it is slow.
-- **Want maximum speed?** Use the **cloud server**. With a home server all your traffic has to go through your home internet's *upload*, which is often only 10–50 Mbit/s.
-- **Want to appear with your home IP, or reach devices at home?** Use the **Raspberry Pi**.
+Pick one. You can also run several and keep one as a backup.
 
-You can run several of these at once and keep one as a backup.
+| Server | Speed (measured) | Cost | You need |
+|---|---|---|---|
+| **[Oracle Cloud Free Tier](docs/oracle-cloud.md)** – recommended | limited mainly by your local network | free | a domain you can add a DNS record to |
+| **[Raspberry Pi + port forwarding](docs/raspberry-pi.md#a-with-port-forwarding)** | limited by your home **upload** | free | router access, domain or DynDNS name |
+| **[Raspberry Pi + Tailscale Funnel](docs/raspberry-pi.md#b-without-port-forwarding-tailscale-funnel)** | about **3–5 Mbit/s** (Funnel is throttled) | free | a Tailscale account |
 
-## Quick start
+- **Can't forward ports at home?** This applies to Starlink, most mobile/LTE and many fibre connections (CGNAT). Use **Oracle Cloud**.
+- **Want maximum speed?** Use **Oracle Cloud**. A home server sends everything through your home *upload*, which is often only 10–50 Mbit/s.
+- **Want your home IP, or access to devices at home?** Use the **Raspberry Pi**.
 
-1. **Set up the server.** Follow [docs/oracle-cloud.md](docs/oracle-cloud.md) or [docs/raspberry-pi.md](docs/raspberry-pi.md). In the end you run:
-   ```bash
-   sudo ./server/setup-server.sh --endpoint vpn.example.org --stealth --auto-reboot --auto-update
-   sudo ./server/add-client.sh laptop
-   ```
-2. **Copy the client file to your laptop.** It contains your private key, so keep it secret:
-   ```bash
-   scp user@server:pilink-laptop.conf ~/ && chmod 600 ~/pilink-laptop.conf
-   ```
-3. **Connect from Linux.** Pick one:
-   - **From the network menu** (NetworkManager, recommended):
-     ```bash
-     sudo ./client/stealth-connect.sh up ~/pilink-laptop.conf     # once, installs wstunnel
-     sudo ./client/stealth-connect.sh down ~/pilink-laptop.conf
-     sudo ./client/nm/install-nm.sh ~/pilink-laptop.conf
-     ```
-     Then click **PiLink** in your network menu to connect or disconnect.
-   - **From the terminal:** `sudo ./client/stealth-connect.sh up|down ~/pilink-laptop.conf`
-4. **Check it works:**
-   ```bash
-   ping -c3 10.77.0.1           # the server, through the tunnel
-   curl -4 https://ifconfig.me  # should show your server's IP
-   ```
+Both guides end with the same command:
 
-Windows: [docs/windows.md](docs/windows.md). Phones and macOS: see [Other devices](#other-devices).
+```bash
+sudo ./server/setup-server.sh --endpoint vpn.example.org --stealth --auto-reboot --auto-update
+```
+
+### Step 2: create a config for each device
+
+On the server, once per device (laptop, a friend's PC, …):
+
+```bash
+sudo ./server/add-client.sh laptop
+```
+
+This creates `~/pilink-laptop.conf`. Copy it to the device, then delete it on the server.
+**It contains the private key and the secret path**, so only send it over a private channel
+(e.g. `scp`, a password manager or Signal). Never use one config on two devices.
+
+### Step 3: install the client
+
+| Device | Guide | How you connect afterwards |
+|---|---|---|
+| **Linux** | **[docs/linux.md](docs/linux.md)** | "PiLink" in the network menu, or the terminal |
+| **Windows 10/11** | **[docs/windows.md](docs/windows.md)**: double-click `client\windows\Install-PiLink.cmd` | WireGuard app, "Activate" |
+| Phones, macOS | [see below](#phones-and-macos) | WireGuard app (no stealth mode) |
+
+### Step 4: check that it works
+
+While connected:
+
+- **https://ifconfig.me** shows your **server's IP**, not your own.
+- On Linux: `ping -c3 10.77.0.1` reaches the server through the tunnel.
+- Opening `https://vpn.example.org` without the tunnel shows the harmless **decoy login page**.
+
+### Phones and macOS
+
+There is no stealth client for these yet:
+
+- **Phone (WireGuard app):** `add-client.sh` also creates `direct.conf` and shows it as a QR code. That is plain WireGuard over UDP 51820. It only works if the server's UDP port 51820 is reachable and the network doesn't block VPNs.
+- **macOS:** start the `wstunnel client …` command from the comment at the top of the config, then activate the config in the WireGuard app.
 
 ## What's in this repo
 
@@ -106,14 +126,8 @@ Windows: [docs/windows.md](docs/windows.md). Phones and macOS: see [Other device
 | `client/stealth-connect.sh up/down <conf>` | Linux laptop | Connects from the terminal (wg-quick) |
 | `client/nm/install-nm.sh <conf>` | Linux laptop | Adds "PiLink" to the NetworkManager network menu |
 | `client/windows/Install-PiLink.cmd` | Windows 10/11 | Double-click installer: WireGuard app, wstunnel background task, imports the tunnel ([guide](docs/windows.md)) |
-| `docs/` | – | Step-by-step guides and troubleshooting |
+| `docs/` | – | Guides: [Oracle](docs/oracle-cloud.md), [Raspberry Pi](docs/raspberry-pi.md), [Linux](docs/linux.md), [Windows](docs/windows.md), [security](docs/security.md), [troubleshooting](docs/troubleshooting.md) |
 | `AGENTS.md` | – | Instructions for AI coding agents that install PiLink for you |
-
-## Other devices
-
-- **Phone (WireGuard app), Windows, macOS:** `add-client.sh` also creates `direct.conf`. That is plain WireGuard over UDP 51820, which you can scan as a QR code. It only works if the server's UDP port 51820 is reachable and the network doesn't block VPNs.
-- **Stealth mode on Windows:** double-click `client\windows\Install-PiLink.cmd` and pick your `pilink-<name>.conf`. Afterwards you connect with the WireGuard app. See [docs/windows.md](docs/windows.md).
-- **Stealth mode on macOS:** start the `wstunnel client …` command from the comment at the top of `stealth.conf`, then activate the config in the WireGuard app. There is no helper script for this yet.
 
 ## Automatic maintenance
 
@@ -155,6 +169,7 @@ Logs:
 ```bash
 journalctl -t pilink -u pilink-transport -e          # laptop (network-menu mode)
 cat /var/log/pilink-wstunnel.log                      # laptop (terminal mode)
+# Windows: C:\ProgramData\PiLink\wstunnel.log
 journalctl -u pilink-stealth -u caddy -e              # server
 ```
 
