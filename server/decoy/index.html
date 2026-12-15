@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Login - Photos</title>
+<link rel="icon" type="image/svg+xml" href="/logo.svg">
+<style>
+  :root {
+    color-scheme: dark;
+    --bg: #05091a; --card: #111111; --text: #e5e7eb; --muted: #9ca3af;
+    --border: rgba(255,255,255,.10); --input: rgba(255,255,255,.07); --primary: #adcbfa; --primary-hover: #c8dcfc;
+    --error-bg: #3b0d0d; --error-text: #fca5a5;
+  }
+  * { box-sizing: border-box; }
+  html, body { height: 100%; margin: 0; }
+  body {
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    background:
+      radial-gradient(ellipse at 72% 78%, rgba(24, 194, 73, .38) 0%, rgba(24, 194, 73, .14) 18%, transparent 42%),
+      radial-gradient(ellipse at 78% 25%, rgba(255, 180, 0, .24) 0%, rgba(255, 180, 0, .10) 16%, transparent 38%),
+      radial-gradient(ellipse at 57% 48%, rgba(30, 131, 247, .30) 0%, rgba(30, 131, 247, .12) 22%, transparent 44%),
+      radial-gradient(ellipse at 34% 24%, rgba(250, 41, 33, .18) 0%, rgba(250, 41, 33, .08) 18%, transparent 38%),
+      radial-gradient(ellipse at 42% 72%, rgba(237, 121, 181, .16) 0%, rgba(237, 121, 181, .06) 18%, transparent 36%),
+      #05091a;
+    color: var(--text);
+    display: flex; align-items: center; justify-content: center; padding: 1rem;
+  }
+  .card {
+    width: 100%; max-width: 28rem; background: rgba(10, 17, 34, .78);
+    border: 1px solid var(--border); border-radius: 1.5rem;
+    padding: 2.5rem 2rem 2rem; box-shadow: 0 1.5rem 4rem rgba(0,0,0,.34);
+    backdrop-filter: blur(18px);
+  }
+  .brand { display: flex; flex-direction: column; align-items: center; gap: .75rem; margin-bottom: 2rem; }
+  .brand img { width: 4rem; height: 4rem; }
+  .brand h1 { margin: 0; font-size: 1.6rem; font-weight: 600; letter-spacing: -.01em; }
+  label { display: block; font-size: .875rem; font-weight: 500; margin: 0 0 .4rem; }
+  .field { margin-bottom: 1.1rem; }
+  input {
+    width: 100%; padding: .8rem 1rem; font: inherit; color: var(--text);
+    background: var(--input); border: 1px solid var(--border); border-radius: .75rem; outline: none;
+  }
+  input:focus { border-color: var(--primary); box-shadow: 0 0 0 3px color-mix(in srgb, var(--primary) 25%, transparent); }
+  button {
+    width: 100%; margin-top: .6rem; padding: .85rem 1rem; font: inherit; font-weight: 600;
+    background: var(--primary); border: 0; border-radius: .75rem; cursor: pointer;
+    display: flex; align-items: center; justify-content: center; gap: .5rem;
+  }
+  button { color: #0b1020; }
+  button:hover { background: var(--primary-hover); }
+  button:disabled { opacity: .7; cursor: default; }
+  .spinner {
+    width: 1rem; height: 1rem; border: 2px solid currentColor; border-right-color: transparent;
+    border-radius: 50%; animation: spin .7s linear infinite; display: none;
+  }
+  button.loading .spinner { display: inline-block; }
+  @keyframes spin { to { transform: rotate(360deg); } }
+  .error {
+    display: none; margin-bottom: 1.1rem; padding: .75rem 1rem; border-radius: .75rem;
+    background: var(--error-bg); color: var(--error-text); font-size: .875rem;
+  }
+  .error.show { display: block; }
+  .foot { margin-top: 1.5rem; text-align: center; font-size: .8rem; color: var(--muted); }
+</style>
+</head>
+<body>
+<main class="card">
+  <div class="brand">
+    <img src="/logo.svg" alt="" width="64" height="64">
+    <h1>Login</h1>
+  </div>
+
+  <div class="error" id="error" role="alert">Incorrect email or password</div>
+
+  <form id="login" autocomplete="on">
+    <div class="field">
+      <label for="email">Email</label>
+      <input id="email" name="email" type="email" autocomplete="username" required>
+    </div>
+    <div class="field">
+      <label for="password">Password</label>
+      <input id="password" name="password" type="password" autocomplete="current-password" required>
+    </div>
+    <button type="submit" id="submit"><span class="spinner"></span><span>Login</span></button>
+  </form>
+
+</main>
+
+<script>
+  const form = document.getElementById('login');
+  const btn = document.getElementById('submit');
+  const err = document.getElementById('error');
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    err.classList.remove('show');
+    btn.disabled = true; btn.classList.add('loading');
+    const started = Date.now();
+    try {
+      await fetch('/api/auth/login', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ email: document.getElementById('email').value })
+      });
+    } catch (_) { /* ignore */ }
+    const wait = Math.max(0, 600 + Math.random() * 500 - (Date.now() - started));
+    setTimeout(() => {
+      btn.disabled = false; btn.classList.remove('loading');
+      err.classList.add('show');
+      document.getElementById('password').value = '';
+      document.getElementById('password').focus();
+    }, wait);
+  });
+</script>
+</body>
+</html>

@@ -1,0 +1,59 @@
+#!/usr/bin/env bash
+# PiLink – NetworkManager dispatcher
+# Installed as:
+#   /etc/NetworkManager/dispatcher.d/50-pilink            (down, up, dhcp4-change)
+#   /etc/NetworkManager/dispatcher.d/pre-up.d/50-pilink   (pre-up, symlink)
+IFACE="${1:-}"
+ACTION="${2:-}"
+PILINK_ID="PiLink"
+TS_MARK=/run/pilink-tailscale-was-up
+
+log() { logger -t pilink "$*"; }
+
+tailscale_running() {
+  command -v tailscale >/dev/null && tailscale status --json 2>/dev/null | grep -q '"BackendState": *"Running"'
+}
+
+# Only a Tailscale Funnel server (*.ts.net) needs Tailscale paused: while Tailscale runs,
+# that name resolves to the tailnet address instead of the public Funnel address.
+server_is_funnel() {
+  local SERVER=""
+  # shellcheck source=/dev/null
+  [[ -r /etc/pilink/client.env ]] && . /etc/pilink/client.env
+  [[ "$SERVER" == *.ts.net ]]
+}
+
+if [[ "${CONNECTION_ID:-}" == "$PILINK_ID" ]]; then
+  case "$ACTION" in
+    pre-up)
+      if server_is_funnel && tailscale_running; then
+        log "pausing Tailscale for PiLink"
+        tailscale down && touch "$TS_MARK"
+      fi
+      log "starting stealth transport"
+      systemctl start pilink-transport.service || { log "failed to start the transport"; exit 1; }
+      ;;
+    down)
+      log "stopping stealth transport"
+      systemctl stop pilink-transport.service || true
+      if [[ -f "$TS_MARK" ]]; then
+        rm -f "$TS_MARK"
+        log "turning Tailscale back on"
+        tailscale up >/dev/null 2>&1 &
+      fi
+      ;;
+  esac
+  exit 0
+fi
+
+# Another network came up (e.g. Wi-Fi switch) while PiLink is active:
+# restart the transport so the WebSocket runs over the new network
+case "$ACTION" in
+  up|dhcp4-change)
+    if [[ "$IFACE" != "pilink" ]] && systemctl is-active --quiet pilink-transport.service; then
+      log "network changed to $IFACE – restarting transport"
+      systemctl restart pilink-transport.service || true
+    fi
+    ;;
+esac
+exit 0
