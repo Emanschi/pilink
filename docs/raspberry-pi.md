@@ -35,8 +35,9 @@ Then decide: **can you forward ports on your router?**
 
 ## A) With port forwarding
 
-You need a domain name that points at your home IP. If your home IP changes,
-use a free DynDNS name (e.g. DuckDNS) or your own domain with DynDNS.
+You need a domain name that points at your home IP. A free subdomain from deSEC or
+DuckDNS is enough. Home IPs change now and then, so the name has to be kept up to date
+(one cron line or your router): see [free-domain.md](free-domain.md#keep-the-ip-up-to-date-home-server-only).
 
 ```bash
 cd ~/pilink

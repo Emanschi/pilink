@@ -64,13 +64,15 @@ Pick one. You can also run several and keep one as a backup.
 
 | Server | Speed (measured) | Cost | You need |
 |---|---|---|---|
-| **[Oracle Cloud Free Tier](docs/oracle-cloud.md)** – recommended | limited mainly by your local network | free | a domain you can add a DNS record to |
-| **[Raspberry Pi + port forwarding](docs/raspberry-pi.md#a-with-port-forwarding)** | limited by your home **upload** | free | router access, domain or DynDNS name |
+| **[Oracle Cloud Free Tier](docs/oracle-cloud.md)** – recommended | limited mainly by your local network | free | a domain or a [free subdomain](docs/free-domain.md) |
+| **[Raspberry Pi + port forwarding](docs/raspberry-pi.md#a-with-port-forwarding)** | limited by your home **upload** | free | router access, a domain or [free subdomain](docs/free-domain.md) |
 | **[Raspberry Pi + Tailscale Funnel](docs/raspberry-pi.md#b-without-port-forwarding-tailscale-funnel)** | about **3–5 Mbit/s** (Funnel is throttled) | free | a Tailscale account |
 
 - **Can't forward ports at home?** This applies to Starlink, most mobile/LTE and many fibre connections (CGNAT). Use **Oracle Cloud**.
 - **Want maximum speed?** Use **Oracle Cloud**. A home server sends everything through your home *upload*, which is often only 10–50 Mbit/s.
 - **Want your home IP, or access to devices at home?** Use the **Raspberry Pi**.
+
+**No domain?** A free subdomain from [deSEC](https://desec.io) or [DuckDNS](https://www.duckdns.org) works too, so the whole setup costs nothing: [docs/free-domain.md](docs/free-domain.md).
 
 Both guides end with the same command:
 
@@ -126,7 +128,7 @@ There is no stealth client for these yet:
 | `client/stealth-connect.sh up/down <conf>` | Linux laptop | Connects from the terminal (wg-quick) |
 | `client/nm/install-nm.sh <conf>` | Linux laptop | Adds "PiLink" to the NetworkManager network menu |
 | `client/windows/Install-PiLink.cmd` | Windows 10/11 | Double-click installer: WireGuard app, wstunnel background task, imports the tunnel ([guide](docs/windows.md)) |
-| `docs/` | – | Guides: [Oracle](docs/oracle-cloud.md), [Raspberry Pi](docs/raspberry-pi.md), [Linux](docs/linux.md), [Windows](docs/windows.md), [security](docs/security.md), [troubleshooting](docs/troubleshooting.md) |
+| `docs/` | – | Guides: [Oracle](docs/oracle-cloud.md), [free domain](docs/free-domain.md), [Raspberry Pi](docs/raspberry-pi.md), [Linux](docs/linux.md), [Windows](docs/windows.md), [security](docs/security.md), [troubleshooting](docs/troubleshooting.md) |
 | `AGENTS.md` | – | Instructions for AI coding agents that install PiLink for you |
 
 ## Automatic maintenance

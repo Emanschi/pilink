@@ -10,6 +10,7 @@ at all, so your home upload speed no longer limits you.
 
 - A credit or debit card. Oracle only uses it to verify your identity.
 - A domain where you can add a DNS record, e.g. `vpn.example.org`. Any registrar works, and you **don't** have to move the domain anywhere.
+  **No domain?** Use a free subdomain from deSEC or DuckDNS: see [free-domain.md](free-domain.md). Then PiLink costs nothing at all.
 - A Linux laptop with NetworkManager or `wg-quick`.
 
 > Oracle's console changes now and then. Button names below were correct
@@ -98,7 +99,8 @@ Port 80 is only used by Let's Encrypt to verify your domain. Leave the existing 
 
 ## 5. Point your domain at the server
 
-At your domain registrar or DNS provider, add one record:
+At your domain registrar or DNS provider, add one record.
+**Using a free subdomain (deSEC, DuckDNS)?** Set its IP as described in [free-domain.md](free-domain.md#setup) and skip to the check at the end of this step.
 
 | Type | Name | Value |
 |---|---|---|

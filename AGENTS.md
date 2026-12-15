@@ -34,6 +34,7 @@ cryptography, only shell scripts that set up existing tools.
   setup-server.sh --endpoint <domain> --stealth
   ```
   The human must also open TCP 80/443 in the provider's firewall (Oracle: Security List) and create a DNS A record.
+  If they have no domain, suggest a free subdomain (deSEC `*.dedyn.io` or DuckDNS), see [docs/free-domain.md](docs/free-domain.md). Mention that strict networks sometimes block dynamic-DNS domains.
 - **Wants their home IP or LAN access, and can forward ports?** → Pi with `--endpoint <domain> --stealth`. Forward TCP 443 and 80 (optionally UDP 51820).
 - **Home server, no port forwarding?** → Pi with `--funnel`. Tailscale must be logged in on the Pi, and Funnel must be allowed in the tailnet. Warn the human that Funnel is throttled (~3–5 Mbit/s measured).
 

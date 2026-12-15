@@ -48,6 +48,7 @@ lists the symptom, the cause, and what PiLink does about it now.
   journalctl -u caddy -f
   ```
 - After fixing DNS, run `sudo systemctl reload caddy`. Caddy retries on its own as well.
+- Free subdomain providers: prefer ones on the Public Suffix List (deSEC, DuckDNS, dynv6). Others share one Let's Encrypt limit with all their users, so certificates can fail with "too many certificates". See [free-domain.md](free-domain.md).
 - A "Subdomains" feature at a web host is **not** the same as a DNS record. It points the name at the host's web server. Create a plain **A record** instead.
 
 ### Can't use Cloudflare Tunnel with a domain hosted elsewhere
